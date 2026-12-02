@@ -67,16 +67,16 @@ Open source (MIT): https://github.com/Asadujjaman47/glide-auto-scroll
 | Store icon 128×128 | Required (taken from the zip) | — | `glide/icons/icon128.png` |
 | Logo 300×300 | — | Required | `docs/store/logo-300.png` ✅ |
 | Small promo tile 440×280 | Required | Required | `docs/store/promo-small-440x280.png` ✅ |
-| Screenshots 1280×800 (or 640×400) | 1 required, up to 5 | Optional | **To take**, see below |
+| Screenshots 1280×800 (or 640×400) | 1 required, up to 5 | Optional | `docs/store/screenshot-1-scrolling-1280x800.jpg` ✅, `docs/store/screenshot-3-paused-1280x800.jpg` ✅, #2 popup still to take |
 | Marquee tile 1400×560 | Optional | Optional | Skip for now |
 
 ### Screenshots to take
 
 Use the installed extension in a 1280×800 window. Chrome wants full-bleed images: no borders, padding or rounded corners.
 
-1. **Reading:** a long, clean article (e.g. Wikipedia) mid-scroll, with the `▶ 4x` label visible in the corner.
+1. ✅ **Reading:** a long, clean article (e.g. Wikipedia) mid-scroll, with the `▶ 4x` label visible in the corner.
 2. **Popup:** the same page with the Glide popup open, showing the Start/Pause button and the speed slider.
-3. **Paused:** the `⏸ Paused` label right after a mouse-wheel scroll, to show auto-pause.
+3. ✅ **Paused:** the `⏸ Paused` label right after a mouse-wheel scroll, to show auto-pause.
 4. **Shortcuts:** `chrome://extensions/shortcuts` with Glide's four shortcuts visible. Optional.
 
 ## 4. Privacy practices (Chrome "Privacy" tab)
@@ -112,7 +112,7 @@ Use the installed extension in a 1280×800 window. Chrome wants full-bleed image
 
 ## 6. Before submitting
 
-- [ ] Take the screenshots (section 3)
+- [ ] Take screenshot #2, the popup (section 3); #1 and #3 are done
 - [ ] Install `glide-0.1.0.zip` in Edge once (Load unpacked) and check that Alt+G works there
 - [ ] Chrome: pay the one-time $5 developer registration fee and complete the account and contact-email verification
 - [ ] Edge: register in Partner Center (free; you can sign in with GitHub)
