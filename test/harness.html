@@ -22,8 +22,30 @@
       },
       sendMessage: (m) => { glideEvents.push(m); return Promise.resolve(); },
     };
+    // chrome.storage.sync stand-in, kept in localStorage so it survives reloads.
+    const changeListeners = [];
+    const KEY = "glide-test-storage";
+    const load = () => JSON.parse(localStorage.getItem(KEY) || "{}");
+    const storage = {
+      sync: {
+        get: async (defaults) => ({ ...defaults, ...load() }),
+        set: async (items) => {
+          const old = load();
+          localStorage.setItem(KEY, JSON.stringify({ ...old, ...items }));
+          const changes = {};
+          for (const [k, v] of Object.entries(items)) changes[k] = { oldValue: old[k], newValue: v };
+          changeListeners.forEach((f) => f(changes, "sync"));
+        },
+      },
+      onChanged: {
+        addListener: (f) => changeListeners.push(f),
+        removeListener: (f) => changeListeners.splice(changeListeners.indexOf(f), 1),
+      },
+    };
     window.chrome = window.chrome || {};
     Object.defineProperty(window.chrome, "runtime", { value: runtime, configurable: true });
+    Object.defineProperty(window.chrome, "storage", { value: storage, configurable: true });
+    window.glideStorage = storage;
     window.glide = (msg) =>
       new Promise((resolve) => listeners.forEach((f) => f(msg, {}, resolve)));
   </script>
