@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Glide</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header>
+      <span class="brand">Glide</span>
+      <kbd id="toggle-key" class="key"></kbd>
+    </header>
+
+    <button id="toggle" class="play" type="button">▶ Start</button>
+
+    <div class="speed">
+      <input id="speed" type="range" min="1" max="10" step="1" value="4"
+             aria-label="Speed" title="Double-click to reset">
+      <span id="speed-label">4x</span>
+      <button id="reset" class="reset" type="button" title="Reset speed">↺</button>
+    </div>
+
+    <p id="notice" class="notice" hidden></p>
+
+    <footer>
+      <a id="shortcuts" href="#">Change shortcuts</a>
+    </footer>
+  </main>
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
