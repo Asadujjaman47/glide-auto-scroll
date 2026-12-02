@@ -6,11 +6,12 @@ No accounts, no ads, no tracking, no settings page.
 
 ## Install
 
-Glide isn't on the Chrome Web Store yet. To install it from this folder:
+Glide isn't on the Chrome Web Store yet. To install it yourself:
 
-1. Open `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and choose the `glide/` folder.
-3. Pin Glide to the toolbar if you want quick access to the popup.
+1. Download `glide-<version>.zip` from [Releases](https://github.com/Asadujjaman47/glide-auto-scroll/releases) and unzip it (or clone this repo and use its `glide/` folder).
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the unzipped folder.
+4. Pin Glide to the toolbar if you want quick access to the popup.
 
 ## Use
 
@@ -63,10 +64,16 @@ glide/                 the extension (this folder is what Chrome loads)
 ├── popup/             toolbar popup
 └── icons/
 docs/PLAN.md           project plan, decisions and test checklist
+scripts/package.py     builds dist/glide-<version>.zip for releases and stores
 test/harness.html      runs content.js in a plain page, without the extension
 ```
 
 After changing files, click the reload button on Glide's card in `chrome://extensions`.
+
+### Building a release
+
+1. Bump `version` in `glide/manifest.json`.
+2. Run `python3 scripts/package.py`. It writes `dist/glide-<version>.zip` with `manifest.json` at the zip root, ready for the Chrome Web Store, Edge Add-ons or a GitHub release.
 
 ### Testing without the extension
 
@@ -87,3 +94,7 @@ await glide({ type: "getState" })     // { running, level, stopReason, ... }
 ```
 
 Real mouse and keyboard input works on that page too, so you can check the auto-pause behaviour by hand.
+
+## License
+
+[MIT](LICENSE)

@@ -8,3 +8,6 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# Build output (scripts/package.py)
+dist/
