@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glide test harness</title>
+  <style>
+    body { max-width: 680px; margin: 40px auto; font: 18px/1.6 Georgia, serif; padding: 0 16px; }
+    h2 { margin-top: 2em; }
+  </style>
+  <script>
+    // Stand-in for the extension APIs, so content.js runs in a plain page.
+    //   glide({ type: "toggle" })  -> sends a message, resolves with state
+    //   glideEvents               -> state broadcasts content.js sent
+    window.glideEvents = [];
+    const listeners = [];
+    const runtime = {
+      id: "glide-test",
+      onMessage: {
+        addListener: (f) => listeners.push(f),
+        removeListener: (f) => listeners.splice(listeners.indexOf(f), 1),
+      },
+      sendMessage: (m) => { glideEvents.push(m); return Promise.resolve(); },
+    };
+    window.chrome = window.chrome || {};
+    Object.defineProperty(window.chrome, "runtime", { value: runtime, configurable: true });
+    window.glide = (msg) =>
+      new Promise((resolve) => listeners.forEach((f) => f(msg, {}, resolve)));
+  </script>
+</head>
+<body>
+  <h1>Glide test harness</h1>
+  <p>Serve the repo root (<code>python3 -m http.server</code>) and open
+     <code>/test/harness.html</code>. Drive Glide from the console with
+     <code>await glide({ type: "toggle" })</code>.</p>
+  <main id="content"></main>
+  <script>
+    const words = "the quick brown fox jumps over a lazy dog while reading long articles slowly".split(" ");
+    const main = document.getElementById("content");
+    for (let s = 1; s <= 40; s++) {
+      const h = document.createElement("h2");
+      h.textContent = `Section ${s}`;
+      main.appendChild(h);
+      for (let p = 0; p < 3; p++) {
+        const para = document.createElement("p");
+        para.textContent = Array.from({ length: 60 }, (_, i) => words[(i * 7 + s + p) % words.length]).join(" ") + ".";
+        main.appendChild(para);
+      }
+    }
+  </script>
+  <script src="../glide/content.js"></script>
+</body>
+</html>

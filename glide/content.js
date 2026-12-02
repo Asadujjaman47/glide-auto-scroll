@@ -54,6 +54,7 @@
     // The extension was reloaded or removed: stop this orphaned copy.
     if (!chrome.runtime?.id) {
       state.running = false;
+      listeners.abort();
       return;
     }
 
@@ -121,6 +122,59 @@
     // Milestone 5: persist to chrome.storage.sync and show the status pill.
   }
 
+  // ---- Auto-pause ---------------------------------------------------------
+  // Any real user input that scrolls or reads the page pauses Glide. It stays
+  // paused until the user starts it again (no auto-resume, by design).
+  //
+  // Our own scrollBy() only fires `scroll` events, which we never listen to,
+  // so the engine can't pause itself. Only trusted (real) input counts, so a
+  // page's synthetic events can't pause us either.
+
+  const SCROLL_KEYS = new Set([
+    "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ",
+  ]);
+
+  function pauseOn(reason) {
+    return (e) => {
+      if (state.running && e.isTrusted) stop(reason);
+    };
+  }
+
+  function onKeyDown(e) {
+    if (!state.running || !e.isTrusted) return;
+    // Modifier combos are shortcuts (including Glide's own Alt+↑/↓), not scrolling.
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (SCROLL_KEYS.has(e.key)) stop("key");
+  }
+
+  function onMouseDown(e) {
+    if (!state.running || !e.isTrusted) return;
+    // A press to the right of / below the page content is on the scrollbar.
+    const root = document.documentElement;
+    if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) {
+      stop("scrollbar");
+    }
+  }
+
+  function onSelectionChange() {
+    if (!state.running) return;
+    const sel = document.getSelection();
+    if (sel && !sel.isCollapsed && sel.toString().trim()) stop("selection");
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) stop("hidden");
+  }
+
+  const listeners = new AbortController();
+  const opts = { capture: true, passive: true, signal: listeners.signal };
+  window.addEventListener("wheel", pauseOn("wheel"), opts);
+  window.addEventListener("touchmove", pauseOn("touch"), opts);
+  window.addEventListener("keydown", onKeyDown, opts);
+  window.addEventListener("mousedown", onMouseDown, opts);
+  document.addEventListener("selectionchange", onSelectionChange, opts);
+  document.addEventListener("visibilitychange", onVisibilityChange, opts);
+
   // Tell an open popup about changes it didn't cause (shortcut keys,
   // reaching the bottom). Nothing is listening when the popup is closed.
   function notify() {
@@ -137,6 +191,9 @@
     return {
       running: state.running,
       level: state.level,
+      // Why it last stopped: "user", "bottom", "wheel", "touch", "key",
+      // "scrollbar", "selection" or "hidden". Used by the status pill.
+      stopReason: state.lastStopReason ?? null,
       defaultLevel: DEFAULT_LEVEL,
       maxLevel: MAX_LEVEL,
       canScroll: canScroll(),
@@ -170,6 +227,7 @@
     destroy() {
       cancelAnimationFrame(state.rafId);
       state.running = false;
+      listeners.abort();
       try {
         chrome.runtime.onMessage.removeListener(onMessage);
       } catch {
