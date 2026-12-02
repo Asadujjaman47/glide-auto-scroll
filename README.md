@@ -51,7 +51,7 @@ Chrome only assigns a default shortcut if no other extension already uses it. Op
 
 ## Privacy
 
-Glide stores one thing: your speed level, in Chrome's own synced storage. It sends nothing anywhere. It only touches a page after you press a Glide shortcut or use the popup on it (`activeTab` permission), so it has no access to your other tabs.
+Glide stores one thing: your speed level, in Chrome's own synced storage. It sends nothing anywhere. It only touches a page after you press a Glide shortcut or use the popup on it (`activeTab` permission), so it has no access to your other tabs. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Development
 
@@ -64,7 +64,9 @@ glide/                 the extension (this folder is what Chrome loads)
 ├── popup/             toolbar popup
 └── icons/
 docs/PLAN.md           project plan, decisions and test checklist
+docs/STORE_LISTING.md  text and answers for the Chrome / Edge store forms
 scripts/package.py     builds dist/glide-<version>.zip for releases and stores
+scripts/make_images.py renders the icons and store images (docs/store/)
 test/harness.html      runs content.js in a plain page, without the extension
 ```
 
