@@ -92,7 +92,12 @@
 
   function start() {
     if (state.running) return;
-    if (!canScroll() || atBottom(scroller())) {
+    if (!canScroll()) {
+      // Short page, or an app that scrolls an inner panel (v0.2).
+      pill.show("Nothing to scroll");
+      return;
+    }
+    if (atBottom(scroller())) {
       pill.show("End of page");
       return;
     }

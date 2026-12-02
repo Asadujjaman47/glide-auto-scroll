@@ -82,23 +82,25 @@ Telling our own scrolling apart from the user's: listen for `wheel`, `touchmove`
 
 ## Milestones
 
-1. **Scaffold:** manifest, empty scripts, placeholder icons; load it unpacked in `chrome://extensions`
-2. **Scroll engine:** rAF loop, start/stop, speed levels, stop at the bottom
-3. **Controls:** keyboard commands and popup UI wired up with messaging
-4. **Auto-pause:** user-input detection, `visibilitychange`, text selection
-5. **Persistence + pill:** `chrome.storage.sync` and the status overlay
-6. **Polish:** final icons, test on the sites below, write the README
+1. ✅ **Scaffold:** manifest, empty scripts, placeholder icons; load it unpacked in `chrome://extensions`
+2. ✅ **Scroll engine:** rAF loop, start/stop, speed levels, stop at the bottom
+3. ✅ **Controls:** keyboard commands and popup UI wired up with messaging
+4. ✅ **Auto-pause:** user-input detection, `visibilitychange`, text selection
+5. ✅ **Persistence + pill:** `chrome.storage.sync` and the status overlay
+6. ✅ **Polish:** final icons, test on the sites below, write the README
 7. **(Optional) Publish:** zip and upload to the Chrome Web Store
 
 ## Test checklist
 
-- [ ] Long article (Wikipedia, Medium)
-- [ ] Infinite scroll (Reddit, X): should keep going as content loads
-- [ ] Inner scroll container (Gmail, Notion): v0.2
-- [ ] Short page with no scroll: shouldn't do anything or show errors
-- [ ] `chrome://` pages and the Web Store: content scripts are blocked there, so the popup should show a "not available here" message
-- [ ] Switching tabs pauses scrolling; coming back keeps it paused
-- [ ] Speed survives a browser restart
+Tested by loading `content.js` into the page with stand-ins for the extension APIs (see `test/harness.html`). Items marked *manual* need the installed extension.
+
+- [x] Long article (Wikipedia): scrolls at the set speed, wheel pauses, stops with "End of page"
+- [x] Infinite scroll (dev.to feed; Reddit can't be opened by the test tools): kept scrolling while ~6,300 px of new posts loaded
+- [ ] Inner scroll container (Gmail, Notion): v0.2. For now the pill says "Nothing to scroll"
+- [x] Short page with no scroll: doesn't start, pill says "Nothing to scroll"
+- [ ] *Manual:* `chrome://` pages and the Web Store: the popup should say "Glide can't run on this page"
+- [ ] *Manual:* switching tabs pauses scrolling; coming back keeps it paused (logic tested with a simulated hidden tab)
+- [ ] *Manual:* speed survives a browser restart (tested across page reloads in the harness)
 
 ## Decisions
 

@@ -4,6 +4,7 @@
   "short_name": "Glide",
   "version": "0.1.0",
   "description": "Minimal, keyboard-first auto scroll. Smooth, quiet, and out of your way.",
+  "minimum_chrome_version": "105",
   "permissions": ["storage", "activeTab", "scripting"],
   "background": {
     "service_worker": "background.js"

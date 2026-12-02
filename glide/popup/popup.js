@@ -49,7 +49,7 @@ async function send(msg) {
 els.toggle.addEventListener("click", async () => {
   const state = await send({ type: "toggle" });
   if (state && !state.running && !state.canScroll) {
-    showNotice("This page doesn't scroll.");
+    showNotice("Nothing to scroll on this page.");
   } else if (state) {
     showNotice("");
   }
